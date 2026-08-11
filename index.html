@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mount Everest Secondary English Boarding School — Janakpur Dham</title>
+<meta name="description" content="Mount Everest Secondary English Boarding School, Janakpur Dham — 19 years of academic excellence.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,440;9..144,560;9..144,650;9..144,900&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#151208;
+    --forest-950:#081912;
+    --forest-900:#0d2a1c;
+    --forest-800:#123b26;
+    --forest-700:#1a5236;
+    --forest-600:#226b46;
+    --royal-950:#080f2e;
+    --royal-900:#0c1a4a;
+    --royal-800:#152667;
+    --royal-700:#1e3690;
+    --royal-600:#2c4bb8;
+    --gold-600:#a97f2e;
+    --gold-500:#c99a3e;
+    --gold-400:#e0b768;
+    --gold-300:#f0d59a;
+    --gold-200:#f8e7c2;
+    --paper:#f6f1e4;
+    --paper-warm:#efe6d0;
+    --paper-deep:#e7dabb;
+    --line:#d7c69c;
+    --line-soft:#e3d6b3;
+    --white:#fffdf8;
+    --stone-ink:#4a4634;
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(.16,.8,.24,1);
+    --ease2: cubic-bezier(.65,0,.35,1);
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+    cursor:default;
+  }
+  ::selection{background:var(--gold-400);color:var(--forest-950);}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(24px,6vw,80px);}
+
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:999;
+    opacity:.045;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .progress-bar{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(90deg,var(--gold-500),var(--gold-300));z-index:1000;width:0%;transition:width .1s linear;}
+
+  .cursor-dot{
+    position:fixed;width:9px;height:9px;border-radius:50%;background:var(--gold-400);
+    pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+    transition:opacity .3s, width .3s var(--ease), height .3s var(--ease), background .3s; opacity:0; mix-blend-mode:difference;
+    display:none;
+  }
+  .cursor-dot.hover{width:44px;height:44px;background:var(--gold-300);}
+  @media(hover:hover) and (pointer:fine){ .cursor-dot{display:block;} }
+
+  .ph-wrap{position:relative;overflow:hidden;background:var(--forest-800);}
+  .ph-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* ===================== NAV ===================== */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:500;
+    padding:26px clamp(24px,6vw,80px);
+    display:flex;align-items:center;justify-content:space-between;
+    transition:all .5s var(--ease);
+  }
+  header.nav.scrolled{
+    padding:16px clamp(24px,6vw,80px);
+    background:rgba(8,25,18,.85);
+    backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:0 1px 0 rgba(224,183,104,.14), 0 24px 50px -24px rgba(0,0,0,.6);
+  }
+  .brand{display:flex;align-items:center;gap:13px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;
+    box-shadow:0 4px 20px rgba(201,154,62,.4), inset 0 1px 3px rgba(255,255,255,.3);
+    border:1.5px solid rgba(224,183,104,.5);
+  }
+  .brand-mark img{width:100%;height:100%;object-fit:cover;}
+  .brand-text{color:var(--white);line-height:1.15;}
+  .brand-text .name{font-family:var(--serif);font-weight:560;font-size:1.02rem;letter-spacing:.005em;}
+  .brand-text .sub{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-300);opacity:.8;margin-top:3px;}
+
+  nav.links{display:flex;gap:2.6rem;align-items:center;}
+  nav.links a{
+    color:rgba(255,253,247,.75);font-size:.82rem;letter-spacing:.04em;font-weight:500;
+    position:relative;padding:8px 0;transition:color .3s;
+  }
+  nav.links a::after{content:'';position:absolute;left:0;bottom:2px;width:0;height:1px;background:var(--gold-400);transition:width .4s var(--ease);}
+  nav.links a:hover{color:var(--white);}
+  nav.links a:hover::after{width:100%;}
+
+  .nav-cta{
+    background:transparent;color:var(--gold-300);border:1px solid rgba(224,183,104,.5);
+    padding:11px 24px;border-radius:1px;font-size:.78rem;font-weight:600;letter-spacing:.05em;
+    transition:all .35s var(--ease);text-transform:uppercase;
+  }
+  .nav-cta:hover{background:var(--gold-500);border-color:var(--gold-500);color:var(--forest-950);}
+
+  .burger{display:none;width:24px;height:18px;position:relative;flex-direction:column;justify-content:space-between;z-index:600;}
+  .burger span{display:block;height:1.5px;width:100%;background:var(--white);transition:.3s;}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 0%, #16324a 0%, transparent 60%),
+      linear-gradient(180deg, #061428 0%, #0a2138 18%, #123a3f 36%, #1d5348 55%, #2f7250 72%, #4a8a5c 86%, var(--paper) 100%);
+  }
+  .hero-vignette{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.55);pointer-events:none;z-index:3;}
+  .hero-noise-glow{
+    position:absolute;top:-8%;left:50%;transform:translateX(-50%);
+    width:130vw;height:60vh;
+    background:radial-gradient(ellipse at center, rgba(240,213,154,.22) 0%, transparent 62%);
+    pointer-events:none;
+  }
+  .stars span{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5;animation:twinkle 4.5s ease-in-out infinite;}
+  .stars{position:absolute;inset:0 0 50% 0;pointer-events:none;}
+  @keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
+
+  .aurora{position:absolute;top:0;left:0;right:0;height:55%;pointer-events:none;opacity:.5;mix-blend-mode:screen;}
+  .aurora span{
+    position:absolute;width:60%;height:2px;border-radius:50%;filter:blur(40px);
+    background:linear-gradient(90deg, transparent, var(--gold-300), transparent);
+    animation:driftAurora 14s ease-in-out infinite;
+  }
+  .aurora span:nth-child(1){top:10%;left:-10%;animation-delay:0s;}
+  .aurora span:nth-child(2){top:22%;left:20%;background:linear-gradient(90deg, transparent, #6fb8a8, transparent);animation-delay:-5s;}
+  @keyframes driftAurora{0%,100%{transform:translateX(0) scaleX(1);opacity:.4}50%{transform:translateX(15%) scaleX(1.3);opacity:.7}}
+
+  .peaks{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:2;}
+  .peak-layer{position:absolute;left:-5%;right:-5%;bottom:0;width:110%;transform-origin:bottom center;will-change:transform;}
+  .peak-layer svg{width:100%;height:auto;display:block;}
+
+  .sun{
+    position:absolute;left:50%;top:15%;transform:translate(-50%,-50%);
+    width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, #fff8e8, var(--gold-300) 45%, var(--gold-500) 78%, #9c752a 100%);
+    box-shadow:0 0 100px 34px rgba(224,183,104,.32), 0 0 220px 90px rgba(224,183,104,.13);
+    z-index:1;
+  }
+  .sun::after{content:'';position:absolute;inset:-40px;border-radius:50%;border:1px solid rgba(240,213,154,.25);}
+
+  .hero-content{position:relative;z-index:6;padding:0 clamp(24px,6vw,80px) 12vh;color:var(--white);}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-300);margin-bottom:30px;font-weight:500;
+    opacity:0;animation:riseIn 1s var(--ease) .3s forwards;
+  }
+  .hero-eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-400);box-shadow:0 0 12px var(--gold-400);animation:pulseDot 2s ease-in-out infinite;}
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+  .hero h1{font-family:var(--serif);font-weight:440;font-size:clamp(2.8rem, 6.4vw, 5.6rem);line-height:1.0;letter-spacing:-.015em;max-width:16em;}
+  .hero h1 .row{display:block;overflow:hidden;}
+  .hero h1 .row span{display:inline-block;opacity:0;transform:translateY(100%) rotate(2deg);animation:wordRise 1.1s var(--ease) forwards;}
+  .hero h1 .row:nth-child(1) span{animation-delay:.35s;}
+  .hero h1 .row:nth-child(2) span{animation-delay:.5s;}
+  .hero h1 .row:nth-child(3) span{animation-delay:.65s;}
+  @keyframes wordRise{to{opacity:1;transform:translateY(0) rotate(0);}}
+  .hero h1 em{
+    font-style:italic;font-weight:400;
+    background:linear-gradient(100deg, var(--gold-300) 10%, var(--gold-500) 45%, var(--gold-200) 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lede{
+    max-width:480px;margin:34px 0 0;font-family:var(--sans);font-weight:300;font-size:1.04rem;line-height:1.8;
+    color:rgba(255,253,247,.72);opacity:0;animation:riseIn 1.1s var(--ease) .85s forwards;
+  }
+  .hero-actions{display:flex;gap:20px;margin-top:48px;flex-wrap:wrap;align-items:center;opacity:0;animation:riseIn 1.1s var(--ease) 1.05s forwards;}
+  .btn-primary{
+    background:var(--gold-500);color:var(--forest-950);padding:17px 36px;font-weight:600;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;
+    border-radius:1px;transition:transform .4s var(--ease-spring), box-shadow .4s var(--ease);
+    box-shadow:0 10px 34px -8px rgba(224,183,104,.55);position:relative;overflow:hidden;display:inline-block;
+  }
+  .btn-primary span{position:relative;z-index:2;}
+  .btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold-400);transform:translateY(100%);transition:transform .4s var(--ease2);}
+  .btn-primary:hover::before{transform:translateY(0);}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px -8px rgba(224,183,104,.65);}
+
+  .btn-text{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:.86rem;color:var(--white);letter-spacing:.02em;position:relative;padding-bottom:2px;}
+  .btn-text .arrow{width:20px;height:1px;background:var(--gold-400);position:relative;transition:width .35s var(--ease);}
+  .btn-text .arrow::after{content:'';position:absolute;right:0;top:-2.5px;width:6px;height:6px;border-top:1px solid var(--gold-400);border-right:1px solid var(--gold-400);transform:rotate(45deg);}
+  .btn-text:hover .arrow{width:32px;}
+
+  @keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+  .hero-metrics{
+    position:absolute;right:clamp(24px,6vw,80px);bottom:12vh;z-index:6;
+    display:flex;flex-direction:column;gap:22px;color:var(--white);text-align:right;
+    opacity:0;animation:riseIn 1.1s var(--ease) 1.25s forwards;
+  }
+  .hero-metrics .m-item{transition:transform .3s var(--ease);}
+  .hero-metrics .m-item:hover{transform:translateX(-6px);}
+  .hero-metrics .m-num{font-family:var(--serif);font-size:1.7rem;font-weight:500;color:var(--gold-300);line-height:1;}
+  .hero-metrics .m-lab{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,247,.5);margin-top:4px;}
+
+  .scroll-cue{
+    position:absolute;bottom:26px;left:clamp(24px,6vw,80px);z-index:6;display:flex;align-items:center;gap:14px;
+    color:rgba(255,253,247,.5);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
+    opacity:0;animation:riseIn 1s var(--ease) 1.45s forwards;
+  }
+  .scroll-cue .line{width:44px;height:1px;background:rgba(255,253,247,.3);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold-300);animation:sweepLine 2.4s ease-in-out infinite;}
+  @keyframes sweepLine{0%{left:-100%}50%{left:0}100%{left:100%}}
+
+  /* ===================== SECTION SCAFFOLD ===================== */
+  section{position:relative;}
+  .eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-600);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+  .eyebrow::before{content:'';width:32px;height:1px;background:var(--gold-500);}
+  .eyebrow.on-dark{color:var(--gold-300);}
+  .eyebrow.centered{justify-content:center;}
+  .eyebrow.centered::before{display:none;}
+
+  h2.display{font-family:var(--serif);font-weight:440;font-size:clamp(2.1rem, 4.4vw, 3.6rem);line-height:1.06;letter-spacing:-.015em;color:var(--forest-950);}
+  h2.display.light{color:var(--white);}
+  h2.display em{font-style:italic;font-weight:400;color:var(--forest-600);}
+  h2.display.light em{font-style:italic;font-weight:400;background:linear-gradient(100deg, var(--gold-300), var(--gold-500));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  .reveal{opacity:0;transform:translateY(46px);transition:opacity 1.1s var(--ease), transform 1.1s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-d1.in{transition-delay:.12s;}
+  .reveal-d2.in{transition-delay:.24s;}
+  .reveal-d3.in{transition-delay:.36s;}
+  .reveal-scale{opacity:0;transform:scale(.92);transition:opacity 1s var(--ease), transform 1s var(--ease-spring);}
+  .reveal-scale.in{opacity:1;transform:scale(1);}
+
+  /* ===================== MARQUEE STRIP ===================== */
+  .marquee-strip{background:var(--forest-950);color:var(--gold-200);padding:16px 0;overflow:hidden;border-top:1px solid rgba(224,183,104,.15);border-bottom:1px solid rgba(224,183,104,.15);}
+  .marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite;}
+  .marquee-track span{display:flex;align-items:center;gap:16px;padding:0 34px;font-family:var(--serif);font-style:italic;font-size:.98rem;font-weight:400;white-space:nowrap;color:rgba(240,213,154,.85);}
+  .marquee-track span::after{content:'✦';color:var(--gold-500);font-style:normal;font-size:.7rem;}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ===================== ABOUT ===================== */
+  .about{padding:min(20vh,170px) 0 min(16vh,140px);background:var(--paper);position:relative;}
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(50px,6vw,100px);align-items:start;}
+  .about-copy p{font-size:1.08rem;line-height:1.9;color:var(--stone-ink);font-weight:300;margin-bottom:24px;}
+  .about-copy p:first-of-type::first-letter{font-family:var(--serif);font-size:4rem;font-weight:500;color:var(--forest-700);float:left;line-height:.78;padding-right:14px;padding-top:10px;}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-top:1px solid var(--line);padding-top:38px;}
+  .stat-row .stat{padding-right:24px;position:relative;transition:transform .35s var(--ease);}
+  .stat-row .stat:hover{transform:translateY(-4px);}
+  .stat-row .stat:not(:last-child)::after{content:'';position:absolute;right:12px;top:4px;bottom:4px;width:1px;background:var(--line);}
+  .stat .num{font-family:var(--serif);font-size:2.5rem;font-weight:500;color:var(--forest-700);line-height:1;}
+  .stat .lab{font-size:.74rem;letter-spacing:.06em;color:#8a8360;margin-top:9px;text-transform:uppercase;}
+
+  .about-visual{position:relative;}
+  .campus-mosaic{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:180px 180px;gap:14px;position:relative;}
+  .campus-mosaic .m-main{grid-row:span 2;border-radius:2px;}
+  .campus-mosaic .ph-wrap{border-radius:2px;box-shadow:0 30px 60px -24px rgba(13,42,28,.35);transition:transform .6s var(--ease);}
+  .campus-mosaic .ph-wrap:hover{transform:translateY(-6px);}
+  .campus-mosaic .ph-wrap img{transition:transform 1s var(--ease);}
+  .campus-mosaic .ph-wrap:hover img{transform:scale(1.06);}
+  .mosaic-badge{
+    position:absolute;bottom:-28px;left:-28px;z-index:5;background:var(--gold-500);color:var(--forest-950);
+    padding:24px 28px;border-radius:1px;box-shadow:0 24px 48px -14px rgba(169,127,46,.5);
+    transition:transform .4s var(--ease-spring);
+  }
+  .mosaic-badge:hover{transform:translateY(-4px) rotate(-1deg);}
+  .mosaic-badge .yr{font-family:var(--serif);font-size:2.3rem;font-weight:600;line-height:1;}
+  .mosaic-badge .yt{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-top:7px;font-weight:600;}
+
+  /* ===================== PILLARS ===================== */
+  .pillars{padding:min(16vh,140px) 0;background:var(--forest-950);position:relative;overflow:hidden;color:var(--white);}
+  .pillars-bg-line{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(224,183,104,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(224,183,104,.06) 1px, transparent 1px);background-size:80px 80px;}
+  .pillars-head{max-width:640px;margin:0 0 70px;position:relative;}
+  .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(224,183,104,.15);position:relative;border:1px solid rgba(224,183,104,.15);}
+  .pillar-card{background:var(--forest-950);padding:56px 42px;position:relative;transition:background .5s var(--ease), transform .5s var(--ease);}
+  .pillar-card:hover{background:#0f2a1e;transform:translateY(-6px);}
+  .pillar-num{font-family:var(--serif);font-size:.82rem;color:var(--gold-500);letter-spacing:.12em;margin-bottom:30px;display:block;}
+  .pillar-icon{width:44px;height:44px;margin-bottom:28px;color:var(--gold-400);transition:transform .5s var(--ease-spring);}
+  .pillar-card:hover .pillar-icon{transform:scale(1.15) rotate(-4deg);}
+  .pillar-card h3{font-family:var(--serif);font-size:1.4rem;font-weight:500;margin-bottom:16px;color:var(--white);}
+  .pillar-card p{font-size:.92rem;line-height:1.75;color:rgba(255,253,247,.55);font-weight:300;}
+  .pillar-card .p-line{position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--gold-400);transition:width .5s var(--ease);}
+  .pillar-card:hover .p-line{width:100%;}
+
+  /* ===================== CAMPUS GALLERY ===================== */
+  .campus{padding:min(18vh,150px) 0;background:var(--paper-warm);position:relative;}
+  .campus-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;gap:40px;flex-wrap:wrap;}
+  .campus-head p{max-width:400px;color:var(--stone-ink);font-weight:300;line-height:1.8;font-size:.98rem;}
+
+  .campus-gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:110px;gap:14px;}
+  .g-item{position:relative;overflow:hidden;border-radius:2px;cursor:pointer;box-shadow:0 20px 40px -20px rgba(13,42,28,.25);transition:transform .5s var(--ease), box-shadow .5s var(--ease);}
+  .g-item:hover{transform:translateY(-8px);box-shadow:0 30px 55px -22px rgba(13,42,28,.4);}
+  .g-item .ph-wrap{position:absolute;inset:0;}
+  .g-item .g-tag{position:absolute;left:20px;bottom:20px;z-index:3;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--white);font-weight:500;transform:translateY(6px);opacity:.92;transition:transform .4s var(--ease);}
+  .g-item:hover .g-tag{transform:translateY(0);}
+  .g-item .g-tag small{display:block;font-size:.62rem;letter-spacing:.06em;color:var(--gold-300);margin-top:5px;font-weight:400;text-transform:none;font-family:var(--serif);font-style:italic;}
+  .g-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(8,25,18,0) 30%, rgba(8,25,18,.9) 100%);z-index:2;}
+  .g-item .ph-wrap img{transition:transform 1.2s var(--ease);filter:saturate(1.05);}
+  .g-item:hover .ph-wrap img{transform:scale(1.12);}
+  .g-item.big{grid-column:span 3;grid-row:span 3;}
+  .g-item.med{grid-column:span 3;grid-row:span 2;}
+  .g-item.small{grid-column:span 2;grid-row:span 2;}
+  .g-item.wide{grid-column:span 4;grid-row:span 2;}
+
+  /* ===================== PROGRAMS ===================== */
+  .programs{padding:min(18vh,150px) 0;background:var(--paper);}
+  .programs-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(50px,6vw,100px);}
+  .program-row{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:26px;padding:32px 0;border-bottom:1px solid var(--line);transition:padding-left .45s var(--ease), background .4s var(--ease);}
+  .program-row:first-child{border-top:1px solid var(--line);}
+  .program-row:hover{padding-left:16px;background:linear-gradient(90deg, rgba(201,154,62,.05), transparent);}
+  .program-row .p-index{font-family:var(--serif);font-size:1.05rem;color:var(--gold-500);font-style:italic;}
+  .program-row h4{font-family:var(--serif);font-size:1.32rem;font-weight:500;color:var(--forest-950);margin-bottom:7px;}
+  .program-row span.p-desc{font-size:.88rem;color:#75704f;font-weight:300;line-height:1.6;}
+  .program-row .p-level{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--forest-800);background:rgba(34,107,70,.09);padding:8px 15px;border-radius:1px;white-space:nowrap;font-weight:600;border:1px solid rgba(34,107,70,.15);}
+
+  .programs-side{background:var(--royal-950);border-radius:2px;padding:min(6vw,58px) min(5vw,48px);color:var(--white);position:relative;overflow:hidden;}
+  .programs-side::before{content:'';position:absolute;top:-30%;right:-20%;width:70%;height:130%;background:radial-gradient(circle, rgba(224,183,104,.14), transparent 68%);}
+  .programs-side::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-500),transparent);}
+  .programs-side h3{font-family:var(--serif);font-size:1.75rem;font-weight:450;margin-bottom:22px;line-height:1.28;position:relative;}
+  .programs-side > p{font-size:.95rem;line-height:1.85;color:rgba(255,253,247,.65);font-weight:300;margin-bottom:32px;position:relative;}
+  .side-feature-list{list-style:none;position:relative;}
+  .side-feature-list li{display:flex;align-items:flex-start;gap:15px;padding:16px 0;border-top:1px solid rgba(255,253,247,.1);font-size:.9rem;font-weight:300;color:rgba(255,253,247,.82);transition:transform .3s var(--ease);}
+  .side-feature-list li:hover{transform:translateX(6px);}
+  .side-feature-list li svg{width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--gold-400);}
+
+  /* ===================== VOICES ===================== */
+  .voices{padding:min(18vh,150px) 0;background:var(--paper-warm);position:relative;}
+  .voices-track{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .voice-card{background:var(--white);padding:46px 40px;position:relative;transition:transform .4s var(--ease), box-shadow .4s var(--ease);}
+  .voice-card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(13,42,28,.3);z-index:2;}
+  .voice-quote-mark{font-family:var(--serif);font-size:3.6rem;color:var(--gold-500);line-height:.4;height:32px;display:block;margin-bottom:22px;font-style:italic;}
+  .voice-card p{font-size:1rem;line-height:1.8;color:#3d3a28;font-weight:400;margin-bottom:30px;font-family:var(--serif);font-style:italic;}
+  .voice-person{display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid var(--line-soft);}
+  .voice-avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg, var(--forest-600), var(--royal-700));display:flex;align-items:center;justify-content:center;color:var(--white);font-family:var(--serif);font-weight:600;font-size:.9rem;}
+  .voice-person .vname{font-weight:600;font-size:.87rem;color:var(--forest-950);}
+  .voice-person .vrole{font-size:.74rem;color:#918c68;margin-top:2px;}
+
+  /* ===================== CTA ===================== */
+  .cta-band{
+    padding:min(20vh,170px) 0;position:relative;overflow:hidden;text-align:center;color:var(--white);
+    background:radial-gradient(circle at 15% 20%, rgba(224,183,104,.16), transparent 45%), radial-gradient(circle at 85% 85%, rgba(44,75,184,.35), transparent 55%), linear-gradient(135deg, var(--royal-950) 0%, var(--royal-900) 50%, var(--forest-950) 100%);
+  }
+  .cta-band .peak-deco{position:absolute;bottom:0;left:0;right:0;opacity:.35;z-index:0;}
+  .cta-inner{position:relative;max-width:700px;margin:0 auto;z-index:2;}
+  .cta-band h2{margin:26px 0 26px;}
+  .cta-band > .wrap > .cta-inner > p{font-size:1.06rem;font-weight:300;line-height:1.85;color:rgba(255,253,247,.65);margin-bottom:48px;}
+  .cta-actions{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+  .btn-ghost-light{padding:17px 32px;font-weight:500;font-size:.84rem;letter-spacing:.03em;color:var(--white);border:1px solid rgba(255,253,247,.3);border-radius:1px;transition:all .4s var(--ease);text-transform:uppercase;display:inline-block;}
+  .btn-ghost-light:hover{border-color:var(--gold-400);background:rgba(224,183,104,.08);transform:translateY(-3px);}
+
+  /* ===================== CONTACT ===================== */
+  .contact{padding:min(18vh,150px) 0;background:var(--paper);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(50px,6vw,100px);}
+  .contact-info > p{font-size:1.02rem;color:var(--stone-ink);font-weight:300;line-height:1.85;margin:26px 0 48px;max-width:440px;}
+  .info-line{display:flex;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:flex-start;transition:padding-left .3s var(--ease);}
+  .info-line:hover{padding-left:8px;}
+  .info-line:last-child{border-bottom:1px solid var(--line);}
+  .info-line svg{width:19px;height:19px;color:var(--gold-500);flex-shrink:0;margin-top:3px;}
+  .info-line .il-label{font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;color:#8a8360;margin-bottom:5px;}
+  .info-line .il-value{font-size:.99rem;color:var(--forest-950);font-weight:500;}
+
+  .contact-form{background:var(--white);padding:min(5vw,52px);border-radius:2px;box-shadow:0 40px 90px -36px rgba(13,42,28,.3);border:1px solid var(--line);}
+  .form-row{margin-bottom:24px;}
+  .form-row label{display:block;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#8a8360;margin-bottom:10px;font-weight:600;}
+  .form-row input,.form-row select,.form-row textarea{width:100%;border:none;border-bottom:1.5px solid var(--line);background:transparent;padding:12px 2px;font-family:var(--sans);font-size:.98rem;color:var(--forest-950);transition:border-color .3s;}
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--gold-500);}
+  .form-row textarea{resize:vertical;min-height:84px;}
+  .form-submit{width:100%;background:var(--forest-900);color:var(--white);padding:17px;font-weight:600;font-size:.84rem;letter-spacing:.05em;border-radius:1px;margin-top:14px;transition:all .4s var(--ease);text-transform:uppercase;}
+  .form-submit:hover{background:var(--forest-700);transform:translateY(-2px);}
+
+  /* ===================== FOOTER ===================== */
+  footer{background:var(--forest-950);color:rgba(255,253,247,.55);padding:min(10vh,90px) 0 34px;position:relative;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(224,183,104,.14);}
+  .footer-brand .brand{margin-bottom:20px;}
+  .footer-brand .brand-text .name{color:var(--white);}
+  .footer-brand p{font-size:.88rem;line-height:1.8;font-weight:300;max-width:280px;color:rgba(255,253,247,.42);}
+  .footer-col h5{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300);margin-bottom:24px;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:14px;}
+  .footer-col a{font-size:.88rem;font-weight:300;transition:color .3s;}
+  .footer-col a:hover{color:var(--gold-300);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;font-size:.76rem;color:rgba(255,253,247,.3);flex-wrap:wrap;gap:14px;}
+  .footer-socials{display:flex;gap:14px;}
+  .footer-socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(224,183,104,.2);display:flex;align-items:center;justify-content:center;transition:all .35s;}
+  .footer-socials a:hover{border-color:var(--gold-400);background:rgba(224,183,104,.1);transform:translateY(-3px);}
+  .footer-socials svg{width:14px;height:14px;color:var(--gold-300);}
+
+  @media (max-width:920px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .nav-cta{display:none;}
+    .about-grid, .programs-inner, .contact-grid{grid-template-columns:1fr;gap:56px;}
+    .about-visual{order:-1;}
+    .campus-mosaic{grid-template-rows:150px 150px;}
+    .mosaic-badge{left:14px;bottom:-22px;padding:18px 22px;}
+    .pillar-grid{grid-template-columns:1fr;}
+    .campus-gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+    .g-item.big,.g-item.med,.g-item.small,.g-item.wide{grid-column:span 2;grid-row:span 2;}
+    .voices-track{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:1fr;gap:22px;}
+    .stat-row .stat:not(:last-child)::after{display:none;}
+    .stat-row .stat{border-bottom:1px solid var(--line);padding-bottom:22px;}
+    .campus-head{flex-direction:column;align-items:flex-start;}
+    .footer-top{grid-template-columns:1fr 1fr;gap:44px 30px;}
+    .hero-metrics{display:none;}
+    .hero h1{max-width:none;}
+  }
+  @media (max-width:560px){
+    .footer-top{grid-template-columns:1fr;}
+    .hero-actions{flex-direction:column;align-items:flex-start;width:100%;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="siteNav">
+  <a href="#top" class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#0d2a1c"/>
+        <circle cx="24" cy="24" r="22.5" fill="none" stroke="#c99a3e" stroke-width="1.4"/>
+        <path d="M7 32 L16 15 L24 26 L29 19 L41 32 Z" fill="#e0b768"/>
+        <path d="M16 15 L19.5 21.5 L24 26 L27 21 L23.5 17 Z" fill="#f8e7c2" opacity=".95"/>
+        <circle cx="33" cy="11" r="3.4" fill="#c99a3e"/>
+        <path d="M11 38 h26" stroke="#c99a3e" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="name">Mount Everest</span><br>
+      <span class="sub">Janakpur Dham</span>
+    </span>
+  </a>
+  <nav class="links">
+    <a href="#about">About</a>
+    <a href="#pillars">Philosophy</a>
+    <a href="#campus">Campus</a>
+    <a href="#programs">Academics</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="nav-cta">Enquire</a>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero-noise-glow"></div>
+  <div class="aurora"><span></span><span></span></div>
+  <div class="sun"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="peaks">
+    <div class="peak-layer" id="peak3" style="opacity:.45;">
+      <svg viewBox="0 0 1600 420" preserveAspectRatio="none"><path fill="#0e2e24" d="M0 420V190L120 95L230 165L340 65L470 178L600 42L720 158L860 74L980 198L1100 105L1230 220L1360 125L1480 208L1600 145V420H0Z"/></svg>
+    </div>
+    <div class="peak-layer" id="peak2" style="opacity:.7;">
+      <svg viewBox="0 0 1600 380" preserveAspectRatio="none"><path fill="#164a34" d="M0 380V220L100 140L200 200L330 78L420 190L540 58L650 180L780 98L900 220L1010 128L1120 230L1250 108L1360 210L1480 148L1600 220V380H0Z"/></svg>
+    </div>
+    <div class="peak-layer" id="peak1" style="opacity:1;">
+      <svg viewBox="0 0 1600 320" preserveAspectRatio="none"><path fill="#081912" d="M0 320V260L90 198L180 250L260 168L340 240L430 148L520 230L610 178L700 250L800 138L880 220L970 158L1060 240L1160 188L1260 260L1360 208L1460 270L1600 228V320H0Z"/></svg>
+    </div>
+  </div>
+
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="dot"></span>Estd. 2058 B.S. — Janakpur Dham, Nepal</div>
+    <h1>
+      <span class="row"><span>Nineteen years of</span></span>
+      <span class="row"><span><em>quiet excellence</em>,</span></span>
+      <span class="row"><span>in the shadow of the summit</span></span>
+    </h1>
+    <p class="lede">Mount Everest Secondary English Boarding School — a co-educational institution where academic rigor and character are built together, one generation at a time.</p>
+    <div class="hero-actions">
+      <a href="#about" class="btn-primary"><span>Discover Our Story</span></a>
+      <a href="#contact" class="btn-text">Plan a Visit <span class="arrow"></span></a>
+    </div>
+  </div>
+
+  <div class="hero-metrics">
+    <div class="m-item"><div class="m-num">19+</div><div class="m-lab">Years Established</div></div>
+    <div class="m-item"><div class="m-num">Co-Ed</div><div class="m-lab">Inclusive Campus</div></div>
+    <div class="m-item"><div class="m-num">SEE</div><div class="m-lab">Board Aligned</div></div>
+  </div>
+
+  <div class="scroll-cue">Scroll to Explore<span class="line"></span></div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Academic Excellence</span><span>Co-Educational Learning</span><span>Nineteen Years in Janakpur Dham</span><span>SEE Board Preparation</span><span>Cultural & Sporting Life</span>
+    <span>Academic Excellence</span><span>Co-Educational Learning</span><span>Nineteen Years in Janakpur Dham</span><span>SEE Board Preparation</span><span>Cultural & Sporting Life</span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="display" style="margin-bottom:30px;">A foundation built<br>for the <em>climb ahead</em></h2>
+      <p>Since its commencement over nineteen years ago, Mount Everest School has laid the foundation for an exciting and educationally stimulating experience for students across Janakpur Dham.</p>
+      <p>As a co-educational institution, we have never wavered from a single commitment — to provide quality education that encourages, challenges, and nurtures every child toward the best of their ability, decade after decade.</p>
+      <p>Beyond the classroom, a rich programme of extra-curricular and co-curricular activity runs alongside an unrelenting standard of academic excellence, because we believe the two are never separate pursuits.</p>
+
+      <div class="stat-row">
+        <div class="stat"><div class="num">19+</div><div class="lab">Years of Legacy</div></div>
+        <div class="stat"><div class="num">Co-Ed</div><div class="lab">Inclusive Learning</div></div>
+        <div class="stat"><div class="num">SEE</div><div class="lab">Board Prepared</div></div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal reveal-d2">
+      <div class="campus-mosaic">
+        <div class="ph-wrap m-main"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80" alt="Mount Everest School campus building" loading="lazy"></div>
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=80" alt="Computer laboratory" loading="lazy"></div>
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Students in cultural dress" loading="lazy"></div>
+      </div>
+      <div class="mosaic-badge">
+        <div class="yr">17+</div>
+        <div class="yt">Years of<br>Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PILLARS ===================== -->
+<section class="pillars" id="pillars">
+  <div class="pillars-bg-line"></div>
+  <div class="wrap">
+    <div class="pillars-head reveal">
+      <div class="eyebrow on-dark">What Guides Us</div>
+      <h2 class="display light">The pillars of our <em>philosophy</em></h2>
+    </div>
+
+    <div class="pillar-grid reveal reveal-d1">
+      <div class="pillar-card">
+        <span class="pillar-num">01 —</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 8v6"/></svg>
+        <h3>Academic Excellence</h3>
+        <p>A rigorous curriculum designed to prepare every student for the SEE board and beyond, taught by educators committed to real understanding, not rote memory.</p>
+        <div class="p-line"></div>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">02 —</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21c4-3 8-6.5 8-11a8 8 0 10-16 0c0 4.5 4 8 8 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <h3>Whole-Child Nurturing</h3>
+        <p>We challenge and encourage in equal measure, building confidence, curiosity, and resilience alongside every subject on the timetable.</p>
+        <div class="p-line"></div>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">03 —</span>
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 4v16M4 4l16 3-16 3"/><path d="M4 14l16 3-16 3"/></svg>
+        <h3>Co-Curricular Life</h3>
+        <p>From cultural showcases to sport and inter-school competition, a full calendar of activity ensures learning never stays confined to four walls.</p>
+        <div class="p-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAMPUS GALLERY ===================== -->
+<section class="campus" id="campus">
+  <div class="wrap">
+    <div class="campus-head reveal">
+      <div>
+        <div class="eyebrow">Life on Campus</div>
+        <h2 class="display">Where every day<br>looks like <em>this</em></h2>
+      </div>
+      <p>From bright, modern computer labs to award ceremonies and cultural programmes, our campus is built to support learning in every form.</p>
+    </div>
+
+    <div class="campus-gallery reveal reveal-d1">
+      <div class="g-item big">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" alt="School Campus" loading="lazy"></div>
+        <span class="g-tag">School Campus<small>Main Building</small></span>
+      </div>
+      <div class="g-item wide">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1200&q=80" alt="Computer Laboratory" loading="lazy"></div>
+        <span class="g-tag">Computer Laboratory<small>Digital Learning</small></span>
+      </div>
+      <div class="g-item small">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" alt="Classroom Life" loading="lazy"></div>
+        <span class="g-tag">Classroom Life<small>Everyday Learning</small></span>
+      </div>
+      <div class="g-item small">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Cultural Programme" loading="lazy"></div>
+        <span class="g-tag">Cultural Programme<small>Heritage & Arts</small></span>
+      </div>
+      <div class="g-item med">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80" alt="Award Ceremony" loading="lazy"></div>
+        <span class="g-tag">Award Ceremony<small>Recognising Achievement</small></span>
+      </div>
+      <div class="g-item med">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80" alt="Safe School Transport" loading="lazy"></div>
+        <span class="g-tag">Safe School Transport<small>Reliable Commute</small></span>
+      </div>
+      <div class="g-item small">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Computer Workstations" loading="lazy"></div>
+        <span class="g-tag">Digital Classrooms<small>Hands-On Practice</small></span>
+      </div>
+      <div class="g-item small">
+        <div class="ph-wrap"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Smart Classroom" loading="lazy"></div>
+        <span class="g-tag">Smart Classroom<small>Interactive Teaching</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAMS ===================== -->
+<section class="programs" id="programs">
+  <div class="wrap programs-inner">
+    <div>
+      <div class="eyebrow reveal">Academics</div>
+      <h2 class="display reveal" style="margin-bottom:46px;">Structured for every<br>stage of <em>growth</em></h2>
+
+      <div class="programs-list reveal reveal-d1">
+        <div class="program-row">
+          <span class="p-index">01</span>
+          <div><h4>Early & Primary Years</h4><span class="p-desc">Foundational literacy, numeracy and English fluency in a nurturing classroom environment.</span></div>
+          <span class="p-level">Grade 1–5</span>
+        </div>
+        <div class="program-row">
+          <span class="p-index">02</span>
+          <div><h4>Lower Secondary</h4><span class="p-desc">Broadening subject depth while building independent study habits and discipline.</span></div>
+          <span class="p-level">Grade 6–8</span>
+        </div>
+        <div class="program-row">
+          <span class="p-index">03</span>
+          <div><h4>Secondary & SEE Preparation</h4><span class="p-desc">Focused, board-aligned instruction preparing students for the Secondary Education Examination.</span></div>
+          <span class="p-level">Grade 9–10</span>
+        </div>
+        <div class="program-row">
+          <span class="p-index">04</span>
+          <div><h4>Co-Curricular Track</h4><span class="p-desc">Sport, cultural arts, and inter-school events running in parallel with the academic calendar.</span></div>
+          <span class="p-level">All Grades</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="programs-side reveal reveal-d2">
+      <h3>Why families choose Mount Everest School</h3>
+      <p>Two decades of trust in Janakpur Dham, built one student at a time.</p>
+      <ul class="side-feature-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Co-educational classrooms fostering equal opportunity</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Dedicated English-medium instruction throughout</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Modern computer laboratory & smart classrooms</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Reliable school van service across the city</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Active cultural, sporting & leadership programmes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VOICES ===================== -->
+<section class="voices">
+  <div class="wrap">
+    <div class="pillars-head reveal" style="color:var(--forest-950);">
+      <div class="eyebrow">Community Voices</div>
+      <h2 class="display">Trusted by <em>generations</em><br>of families</h2>
+    </div>
+
+    <div class="voices-track reveal reveal-d1">
+      <div class="voice-card">
+        <span class="voice-quote-mark">"</span>
+        <p>Nineteen years of consistency is rare. My eldest studied here, and now my youngest walks the same corridors with the same care from every teacher.</p>
+        <div class="voice-person">
+          <div class="voice-avatar">RS</div>
+          <div><div class="vname">Ramesh Sah</div><div class="vrole">Parent, Janakpur Dham</div></div>
+        </div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-quote-mark">"</span>
+        <p>What stood out was the balance — strong academics never came at the cost of the cultural programmes and sport my daughter genuinely loves.</p>
+        <div class="voice-person">
+          <div class="voice-avatar">SK</div>
+          <div><div class="vname">Sunita Karn</div><div class="vrole">Parent</div></div>
+        </div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-quote-mark">"</span>
+        <p>The SEE preparation here is disciplined without being cold. Teachers know each student by name, and by ability.</p>
+        <div class="voice-person">
+          <div class="voice-avatar">AY</div>
+          <div><div class="vname">Ajay Yadav</div><div class="vrole">Alumnus, Batch 2079</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-band" id="visit">
+  <div class="peak-deco">
+    <svg viewBox="0 0 1600 260" preserveAspectRatio="none"><path fill="#0c1a4a" d="M0 260V160L120 90L230 150L340 60L470 160L600 40L720 140L860 70L980 180L1100 100L1230 200L1360 120L1480 190L1600 140V260H0Z"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <div class="eyebrow on-dark centered">Admissions Open</div>
+      <h2 class="display light">Begin your child's<br><em>ascent</em> with us</h2>
+      <p>Schedule a campus visit, meet our faculty, and see firsthand why families across Janakpur Dham have trusted Mount Everest School for nearly two decades.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn-primary"><span>Book a Campus Visit</span></a>
+        <a href="tel:+9779800000000" class="btn-ghost-light">Call Admissions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="display">Let's talk about<br>your child's <em>future</em></h2>
+      <p>Our admissions office is happy to answer questions, arrange a tour, or walk you through the enrolment process for the coming session.</p>
+
+      <div class="info-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><div class="il-label">Address</div><div class="il-value">Mount Everest School Marg, Janakpur Dham, Nepal</div></div>
+      </div>
+      <div class="info-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <div><div class="il-label">Admissions Line</div><div class="il-value">+977 98-0000-0000</div></div>
+      </div>
+      <div class="info-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4V4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        <div><div class="il-label">Email</div><div class="il-value">admissions@mteverestschool.edu.np</div></div>
+      </div>
+      <div class="info-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div><div class="il-label">Office Hours</div><div class="il-value">Sun – Fri, 9:30 AM – 4:00 PM</div></div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal reveal-d2" onsubmit="event.preventDefault(); this.querySelector('.form-submit').textContent='Enquiry Sent ✓';">
+      <div class="form-row">
+        <label>Parent / Guardian Name</label>
+        <input type="text" placeholder="Your full name" required>
+      </div>
+      <div class="form-row">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+977 98XX XXX XXX" required>
+      </div>
+      <div class="form-row">
+        <label>Grade of Interest</label>
+        <select required>
+          <option value="">Select a grade</option>
+          <option>Grade 1–5 (Primary)</option>
+          <option>Grade 6–8 (Lower Secondary)</option>
+          <option>Grade 9–10 (SEE Preparation)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Message</label>
+        <textarea placeholder="Tell us a little about your child..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true">
+              <circle cx="24" cy="24" r="23" fill="#0d2a1c"/>
+              <circle cx="24" cy="24" r="22.5" fill="none" stroke="#c99a3e" stroke-width="1.4"/>
+              <path d="M7 32 L16 15 L24 26 L29 19 L41 32 Z" fill="#e0b768"/>
+              <path d="M16 15 L19.5 21.5 L24 26 L27 21 L23.5 17 Z" fill="#f8e7c2" opacity=".95"/>
+              <circle cx="33" cy="11" r="3.4" fill="#c99a3e"/>
+              <path d="M11 38 h26" stroke="#c99a3e" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="name">Mount Everest</span><br>
+            <span class="sub">Eng. Boa. School</span>
+          </span>
+        </a>
+        <p>A co-educational institution in Janakpur Dham, dedicated to academic excellence and whole-child development since 2058 B.S.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#pillars">Our Philosophy</a></li>
+          <li><a href="#campus">Campus Life</a></li>
+          <li><a href="#programs">Academics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Admissions</h5>
+        <ul>
+          <li><a href="#contact">Enquire Now</a></li>
+          <li><a href="#visit">Book a Visit</a></li>
+          <li><a href="#contact">Fee Structure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.5 9.9v-7H8v-2.9h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6v1.9H16l-.4 2.9h-2.1v7A10 10 0 0022 12z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2082 B.S. Mount Everest Secondary English Boarding School. All rights reserved.</span>
+      <span>Janakpur Dham, Nepal</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('siteNav');
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  }, {passive:true});
+
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<70;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*70+'%';
+    s.style.animationDelay = (Math.random()*4.5)+'s';
+    s.style.width = s.style.height = (Math.random()*1.6+1)+'px';
+    starsEl.appendChild(s);
+  }
+
+  const peak1 = document.getElementById('peak1');
+  const peak2 = document.getElementById('peak2');
+  const peak3 = document.getElementById('peak3');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        const y = window.scrollY;
+        peak1.style.transform = `translateY(${y*0.1}px)`;
+        peak2.style.transform = `translateY(${y*0.2}px)`;
+        peak3.style.transform = `translateY(${y*0.3}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive:true});
+
+  const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  document.getElementById('burger').addEventListener('click', ()=>{
+    const linksEl = document.querySelector('nav.links');
+    const isOpen = linksEl.style.display === 'flex';
+    if(isOpen){ linksEl.style.display='none'; }
+    else{ linksEl.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:76vw;background:#081912;padding:110px 44px;gap:30px;z-index:400;box-shadow:-24px 0 70px rgba(0,0,0,.5);'; }
+  });
+
+  const dot = document.getElementById('cursorDot');
+  if(dot){
+    window.addEventListener('mousemove', e=>{
+      dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; dot.style.opacity='1';
+    });
+    document.addEventListener('mouseleave', ()=> dot.style.opacity='0');
+    document.querySelectorAll('a, button, .g-item, .pillar-card, .voice-card').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> dot.classList.add('hover'));
+      el.addEventListener('mouseleave', ()=> dot.classList.remove('hover'));
+    });
+  }
+
+  // subtle mouse-parallax tilt on hero sun
+  const sunEl = document.querySelector('.sun');
+  const heroEl = document.querySelector('.hero');
+  if(sunEl && heroEl){
+    heroEl.addEventListener('mousemove', (e)=>{
+      const rect = heroEl.getBoundingClientRect();
+      const relX = (e.clientX - rect.left)/rect.width - 0.5;
+      const relY = (e.clientY - rect.top)/rect.height - 0.5;
+      sunEl.style.transform = `translate(calc(-50% + ${relX*18}px), calc(-50% + ${relY*12}px))`;
+    });
+  }
+</script>
+
+</body>
+</html>
