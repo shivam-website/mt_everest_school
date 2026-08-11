@@ -128,43 +128,26 @@
     position:relative;min-height:100svh;
     display:flex;flex-direction:column;
     overflow:hidden;
-    background:
-      radial-gradient(ellipse 90% 60% at 50% 0%, #16324a 0%, transparent 60%),
-      linear-gradient(180deg, #061428 0%, #0a2138 18%, #123a3f 36%, #1d5348 55%, #2f7250 72%, #4a8a5c 86%, var(--paper) 100%);
+    background:linear-gradient(180deg, #061428 0%, #0a2138 40%, #123a3f 70%, var(--paper) 100%);
   }
-  .hero-vignette{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.55);pointer-events:none;z-index:3;}
+  .hero-photo{position:absolute;inset:0;z-index:0;overflow:hidden;will-change:transform;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.06);filter:saturate(1.08) contrast(1.03);}
+  .hero-shade{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(6,20,40,.62) 0%, rgba(6,20,40,.18) 30%, rgba(10,33,56,.06) 55%, rgba(8,25,18,.28) 78%, var(--paper) 100%);
+  }
+  .hero-tint{
+    position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
+    background:linear-gradient(160deg, rgba(224,183,104,.5) 0%, transparent 38%, transparent 65%, rgba(44,75,184,.5) 100%);
+  }
+  .hero-vignette{position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 220px rgba(0,0,0,.5);pointer-events:none;}
   .hero-noise-glow{
     position:absolute;top:-8%;left:50%;transform:translateX(-50%);
     width:130vw;height:60vh;
-    background:radial-gradient(ellipse at center, rgba(240,213,154,.22) 0%, transparent 62%);
-    pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(240,213,154,.18) 0%, transparent 62%);
+    pointer-events:none;z-index:1;
   }
-  .stars span{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5;animation:twinkle 4.5s ease-in-out infinite;}
-  .stars{position:absolute;inset:0 0 50% 0;pointer-events:none;}
-  @keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
-
-  .aurora{position:absolute;top:0;left:0;right:0;height:55%;pointer-events:none;opacity:.5;mix-blend-mode:screen;}
-  .aurora span{
-    position:absolute;width:60%;height:2px;border-radius:50%;filter:blur(40px);
-    background:linear-gradient(90deg, transparent, var(--gold-300), transparent);
-    animation:driftAurora 14s ease-in-out infinite;
-  }
-  .aurora span:nth-child(1){top:10%;left:-10%;animation-delay:0s;}
-  .aurora span:nth-child(2){top:22%;left:20%;background:linear-gradient(90deg, transparent, #6fb8a8, transparent);animation-delay:-5s;}
-  @keyframes driftAurora{0%,100%{transform:translateX(0) scaleX(1);opacity:.4}50%{transform:translateX(15%) scaleX(1.3);opacity:.7}}
-
-  .peaks{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:2;}
-  .peak-layer{position:absolute;left:-5%;right:-5%;bottom:0;width:110%;transform-origin:bottom center;will-change:transform;}
-  .peak-layer svg{width:100%;height:auto;display:block;}
-
-  .sun{
-    position:absolute;left:50%;top:15%;transform:translate(-50%,-50%);
-    width:170px;height:170px;border-radius:50%;
-    background:radial-gradient(circle at 38% 34%, #fff8e8, var(--gold-300) 45%, var(--gold-500) 78%, #9c752a 100%);
-    box-shadow:0 0 100px 34px rgba(224,183,104,.32), 0 0 220px 90px rgba(224,183,104,.13);
-    z-index:1;
-  }
-  .sun::after{content:'';position:absolute;inset:-40px;border-radius:50%;border:1px solid rgba(240,213,154,.25);}
 
   .hero-content{position:relative;z-index:6;padding:0 clamp(24px,6vw,80px) 12vh;color:var(--white);}
   .hero-eyebrow{
@@ -469,23 +452,12 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
-  <div class="hero-noise-glow"></div>
-  <div class="aurora"><span></span><span></span></div>
-  <div class="sun"></div>
-  <div class="stars" id="stars"></div>
-
-  <div class="peaks">
-    <div class="peak-layer" id="peak3" style="opacity:.45;">
-      <svg viewBox="0 0 1600 420" preserveAspectRatio="none"><path fill="#0e2e24" d="M0 420V190L120 95L230 165L340 65L470 178L600 42L720 158L860 74L980 198L1100 105L1230 220L1360 125L1480 208L1600 145V420H0Z"/></svg>
-    </div>
-    <div class="peak-layer" id="peak2" style="opacity:.7;">
-      <svg viewBox="0 0 1600 380" preserveAspectRatio="none"><path fill="#164a34" d="M0 380V220L100 140L200 200L330 78L420 190L540 58L650 180L780 98L900 220L1010 128L1120 230L1250 108L1360 210L1480 148L1600 220V380H0Z"/></svg>
-    </div>
-    <div class="peak-layer" id="peak1" style="opacity:1;">
-      <svg viewBox="0 0 1600 320" preserveAspectRatio="none"><path fill="#081912" d="M0 320V260L90 198L180 250L260 168L340 240L430 148L520 230L610 178L700 250L800 138L880 220L970 158L1060 240L1160 188L1260 260L1360 208L1460 270L1600 228V320H0Z"/></svg>
-    </div>
+  <div class="hero-photo" id="heroPhoto">
+    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2400&q=85" alt="The snow-capped peaks of the Himalayas at golden hour" fetchpriority="high">
   </div>
-
+  <div class="hero-shade"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-noise-glow"></div>
   <div class="hero-vignette"></div>
 
   <div class="hero-content">
@@ -851,27 +823,15 @@
     progressBar.style.width = scrolled + '%';
   }, {passive:true});
 
-  const starsEl = document.getElementById('stars');
-  for(let i=0;i<70;i++){
-    const s = document.createElement('span');
-    s.style.left = Math.random()*100+'%';
-    s.style.top = Math.random()*70+'%';
-    s.style.animationDelay = (Math.random()*4.5)+'s';
-    s.style.width = s.style.height = (Math.random()*1.6+1)+'px';
-    starsEl.appendChild(s);
-  }
-
-  const peak1 = document.getElementById('peak1');
-  const peak2 = document.getElementById('peak2');
-  const peak3 = document.getElementById('peak3');
+  const heroPhoto = document.getElementById('heroPhoto');
   let ticking = false;
   window.addEventListener('scroll', () => {
     if(!ticking){
       requestAnimationFrame(()=>{
         const y = window.scrollY;
-        peak1.style.transform = `translateY(${y*0.1}px)`;
-        peak2.style.transform = `translateY(${y*0.2}px)`;
-        peak3.style.transform = `translateY(${y*0.3}px)`;
+        if(heroPhoto && y < window.innerHeight * 1.2){
+          heroPhoto.style.transform = `translateY(${y*0.18}px)`;
+        }
         ticking = false;
       });
       ticking = true;
@@ -903,15 +863,19 @@
     });
   }
 
-  // subtle mouse-parallax tilt on hero sun
-  const sunEl = document.querySelector('.sun');
+  // subtle mouse-parallax drift on the hero photograph
+  const heroPhotoEl = document.querySelector('.hero-photo');
+  const heroImgEl = heroPhotoEl ? heroPhotoEl.querySelector('img') : null;
   const heroEl = document.querySelector('.hero');
-  if(sunEl && heroEl){
+  if(heroImgEl && heroEl){
     heroEl.addEventListener('mousemove', (e)=>{
       const rect = heroEl.getBoundingClientRect();
       const relX = (e.clientX - rect.left)/rect.width - 0.5;
       const relY = (e.clientY - rect.top)/rect.height - 0.5;
-      sunEl.style.transform = `translate(calc(-50% + ${relX*18}px), calc(-50% + ${relY*12}px))`;
+      heroImgEl.style.transform = `scale(1.06) translate(${relX*-10}px, ${relY*-8}px)`;
+    });
+    heroEl.addEventListener('mouseleave', ()=>{
+      heroImgEl.style.transform = '';
     });
   }
 </script>
